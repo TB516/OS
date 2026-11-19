@@ -47,9 +47,7 @@ depends:
 - dakota.bst:bluefin/wireplumber-pcsp.bst
 
 # Terminal, development tools and services.
-- core/appstream-cli.bst
-- core/eu-strip.bst
-- core/strip.bst
+- core/flatpak-builder.bst
 - core/docker-compose.bst
 - core/ghostty.bst
 - dakota.bst:bluefin/xdg-terminal-exec.bst
@@ -59,7 +57,10 @@ depends:
 - dakota.bst:gnome-build-meta.bst:freedesktop-sdk-extra.bst:components/wl-clipboard.bst
 - dakota.bst:freedesktop-sdk.bst:components/podman.bst
 - dakota.bst:freedesktop-sdk.bst:components/containers-common.bst
-- dakota.bst:freedesktop-sdk.bst:components/flatpak-builder.bst
-- dakota.bst:freedesktop-sdk.bst:components/patch.bst
 - dakota.bst:freedesktop-sdk.bst:components/git.bst
 - dakota.bst:freedesktop-sdk.bst:components/curl.bst
+
+# C toolchain for building host software against the image's libraries.
+- dakota.bst:freedesktop-sdk.bst:components/gcc.bst
+- dakota.bst:freedesktop-sdk.bst:components/binutils.bst
+- dakota.bst:freedesktop-sdk.bst:components/pkg-config.bst
