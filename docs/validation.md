@@ -13,6 +13,7 @@ Changes are checked with a local build and, when they affect the running system,
 - GNOME Shell extensions install from extensions.gnome.org.
 - The compromised eMudhra test hosts fail TLS verification through OpenSSL, GnuTLS and Python, while normal HTTPS works.
 - PipeWire and WirePlumber expose the virtual audio device.
+- A regular user builds C against GTK 4 and zlib with the image's GCC and pkg-config, and a mise-installed Rust builds and links a `glib-sys` crate against the system GLib. Flatpak Builder and its host tools are present.
 
 ## Verified on hardware
 
