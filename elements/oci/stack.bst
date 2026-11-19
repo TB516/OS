@@ -3,6 +3,7 @@ kind: stack
 depends:
 - core/desktop.bst
 - core/config.bst
+- core/image-signing.bst
 - core/secure-boot.bst
 - core/os-release.bst
 - dakota.bst:gnome-build-meta.bst:oci/initramfs/image.bst

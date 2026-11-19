@@ -24,8 +24,6 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
-    env:
-      IMAGE_NAME: tb516/os
     permissions:
       contents: read
       packages: write
@@ -33,6 +31,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Read image repository
+        run: |
+          image_repository="$(sed -n 's/^  image-repository: //p' include/image.yml)"
+          echo "IMAGE_NAME=${image_repository#ghcr.io/}" >> "$GITHUB_ENV"
 
       - name: Set image version
         id: image
@@ -54,7 +57,7 @@ jobs:
           echo "BUILD_EPOCH=$build_epoch" >> "$GITHUB_ENV"
           echo "IMAGE_VERSION=$image_version" >> "$GITHUB_ENV"
           echo "version=$image_version" >> "$GITHUB_OUTPUT"
-          echo "Building Personal OS $image_version"
+          echo "Building $image_version"
 
       - name: Free runner disk space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6 # master
@@ -101,7 +104,10 @@ jobs:
       # Podman only writes sigstore signatures to registries configured to
       # store them, and the push fails otherwise. Reuse the image's setting.
       - name: Enable image signatures
-        run: install -Dm644 files/system/etc/containers/registries.d/personal-os.yaml ~/.config/containers/registries.d/personal-os.yaml
+        run: |
+          mkdir -p ~/.config/containers/registries.d
+          podman run --rm --pull=never "localhost/$IMAGE_NAME:sha-$GITHUB_SHA" \
+            cat /etc/containers/registries.d/os-image.yaml > ~/.config/containers/registries.d/os-image.yaml
 
       # Installed systems only accept updates signed with this key.
       - name: Publish and sign image
@@ -123,4 +129,4 @@ jobs:
       - name: Check signature against the shipped key
         env:
           IMAGE: ghcr.io/${{ env.IMAGE_NAME }}@${{ steps.push.outputs.digest }}
-        run: cosign verify --insecure-ignore-tlog=true --key files/system/etc/pki/containers/personal-os.pub "$IMAGE" > /dev/null
+        run: cosign verify --insecure-ignore-tlog=true --key files/system/etc/pki/containers/os-image.pub "$IMAGE" > /dev/null

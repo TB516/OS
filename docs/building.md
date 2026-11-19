@@ -26,14 +26,15 @@ Edit `include/image.yml` before building a publishable image:
 
 ```yaml
 variables:
-  image-ref: ghcr.io/YOUR_ACCOUNT/YOUR_IMAGE:latest
-  image-name: Personal OS
-  image-id: personal-os
+  image-repository: ghcr.io/YOUR_ACCOUNT/YOUR_IMAGE
+  image-ref: '%{image-repository}:latest'
+  image-name: Hydatos
+  image-id: hydatos
   image-version: '51.0'
   go-arch: amd64
 ```
 
-Use a lowercase GHCR account and repository. The checked-in reference is `ghcr.io/tb516/os:latest`. The name, ID and version feed `os-release`; the reference becomes the OCI index annotation. Local builds keep the checked-in version. CI replaces it with a `YYYYMMDD.N` version based on the UTC date and that day's published version tags, then publishes the same value as an image tag. The installer also sets this reference as the installed system's tracking origin in `installer/os/`. Keep those settings aligned when changing the image reference; an OCI annotation alone does not configure that origin.
+Use a lowercase GHCR account and repository. The name, ID and version feed `os-release`; the reference becomes the OCI index annotation. This is the only place the OS name and image repository are set. The Secure Boot boot label, the installer and the ISO filename read the name from `os-release`, and other files use neutral names. The build and installer workflows, the signing policy and the installer's tracking origin all use `image-repository`. Local builds keep the checked-in version. CI replaces it with a `YYYYMMDD.N` version based on the UTC date and that day's published version tags, then publishes the same value as an image tag. Changing `image-repository` publishes to a new GHCR package, which must be made public. Installed systems keep following the old repository until moved with `sudo bootc switch ghcr.io/OWNER/IMAGE:latest`.
 
 ## Commands
 
@@ -62,7 +63,7 @@ skopeo login ghcr.io
 mise run publish ghcr.io/YOUR_ACCOUNT/YOUR_IMAGE:latest
 ```
 
-`mise run publish` pushes the exported image without signing or splitting it into reusable layers. Installed systems reject unsigned updates from `ghcr.io/tb516/os`, so do not use this command to replace its release tags. The GitHub build workflow publishes signed, layered images on pushes to `main`. See [automation](automation.md) for signing, dependency update PRs and repository setup.
+`mise run publish` pushes the exported image without signing or splitting it into reusable layers. Installed systems reject unsigned updates from the image repository, so do not use this command to replace its release tags. The GitHub build workflow publishes signed, layered images on pushes to `main`. See [automation](automation.md) for signing, dependency update PRs and repository setup.
 
 ## Dependency ownership
 
@@ -120,7 +121,7 @@ Libvirt uses socket activation and Dakota's dedicated QEMU account settings. QEM
 
 The image includes GNOME's fwupd recipe, as Dakota does. `fwupdmgr` checks and applies supported device firmware updates; GNOME Firmware provides the desktop interface as a Flatpak. UEFI capsule updates depend on the machine firmware and access to the installed EFI system partition, so test device detection and staging on physical hardware before relying on them.
 
-At each boot, `flatpak-preinstall.service` runs `flatpak preinstall --system --noninteractive` after the network-online target. It reads `files/system/usr/share/flatpak/preinstall.d/personal-os.preinstall` and uses the Flathub remote declaration supplied by GNOME. Failed attempts retry every 15 minutes, including when the machine starts offline; the service stops retrying after success.
+At each boot, `flatpak-preinstall.service` runs `flatpak preinstall --system --noninteractive` after the network-online target. It reads `files/system/usr/share/flatpak/preinstall.d/default-apps.preinstall` and uses the Flathub remote declaration supplied by GNOME. Failed attempts retry every 15 minutes, including when the machine starts offline; the service stops retrying after success.
 
 Flatpak tracks preinstalled apps itself and respects manual uninstalls. Changes to the declarations take effect on the next run, including removal of previously managed apps that are no longer declared. There is no separate installation marker or shell installer. Each Flatpak declares its own runtime. Bazaar can manage subsequent Flatpak updates. To retry immediately, run `sudo systemctl restart flatpak-preinstall.service`.
 

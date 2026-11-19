@@ -1,10 +1,10 @@
 # Dependency updates and publishing
 
-`renovate.yml` runs daily or manually and opens update PRs. `build.yml` runs only on pushes to `main`, including merged PRs. It builds the OS, runs `bootc container lint`, and publishes `ghcr.io/tb516/os:latest`, a `sha-<commit>` tag and a `YYYYMMDD.N` version tag. `installer.yml` runs only when manually dispatched and publishes an installer prerelease. `validate.yml` resolves the dependency graph on PRs that change build inputs; it does not build the OS.
+`renovate.yml` runs daily or manually and opens update PRs. `build.yml` runs only on pushes to `main`, including merged PRs. It builds the OS, runs `bootc container lint`, and publishes the image repository's `latest` tag, a `sha-<commit>` tag and a `YYYYMMDD.N` version tag. `installer.yml` runs only when manually dispatched and publishes an installer prerelease. `validate.yml` resolves the dependency graph on PRs that change build inputs; it does not build the OS.
 
-The version uses the UTC date when the build starts. `N` is one more than the largest matching version tag already published to GHCR, so the first published image on September 21, 2026 is `20260921.1`. Failed and cancelled builds do not reserve a number. A rerun only advances the counter if its previous attempt published the version tag. CI writes this version into the image before BuildStream starts. It appears in `os-release`, the OCI metadata and the boot image selector as, for example, `Personal OS 20260921.1`.
+The version uses the UTC date when the build starts. `N` is one more than the largest matching version tag already published to GHCR, so the first published image on September 21, 2026 is `20260921.1`. Failed and cancelled builds do not reserve a number. A rerun only advances the counter if its previous attempt published the version tag. CI writes this version into the image before BuildStream starts. It appears in `os-release`, the OCI metadata and the boot image selector as the OS name and version, for example `Hydatos 20260921.1`.
 
-Publication uses Red Hat's `push-to-registry` Action. It reuses the image already imported into Podman for bootc validation, then publishes the version, commit and `latest` tags. The workflow's `IMAGE_NAME` is `tb516/os`; keep it aligned with `include/image.yml` if the repository moves. Renovate tracks the publishing Action's pinned revision.
+Publication uses Red Hat's `push-to-registry` Action. It reuses the image already imported into Podman for bootc validation, then publishes the version, commit and `latest` tags. The workflow reads the repository from `image-repository` in `include/image.yml`. Renovate tracks the publishing Action's pinned revision.
 
 ## Image layers
 
@@ -22,27 +22,27 @@ References: [Chunkah usage](https://github.com/coreos/chunkah/blob/main/README.m
 
 Installed systems enable `bootc-fetch-apply-updates.timer`. The upstream schedule checks after one hour of uptime and eight hours after the previous run, with up to two hours of randomized delay. Local drop-ins select the composefs boot condition and run `bootc upgrade --quiet`, staging updates for the next user-initiated reboot. They do not reboot automatically. This requires a working registry update origin.
 
-Renovate runs as the `tbot516` GitHub App, installed only on selected repositories including `TB516/OS`. The app has read/write access to Contents, Pull requests, Issues and Workflows, and read access to Checks and Commit statuses. Store its client ID as the Actions variable `BOT_CLIENT_ID` and its private key as the Actions secret `BOT_PRIVATE_KEY`. Each run creates a one-hour token for this repository, so nothing needs renewing. Renovate uses Issues for its dashboard and Workflows to update pinned Actions. Its PRs and commits are credited to `tbot516[bot]`. Image publication uses GitHub's built-in workflow token.
+Renovate runs as the `tbot516` GitHub App, installed only on selected repositories including this one. The app has read/write access to Contents, Pull requests, Issues and Workflows, and read access to Checks and Commit statuses. Store its client ID as the Actions variable `BOT_CLIENT_ID` and its private key as the Actions secret `BOT_PRIVATE_KEY`. Each run creates a one-hour token for this repository, so nothing needs renewing. Renovate uses Issues for its dashboard and Workflows to update pinned Actions. Its PRs and commits are credited to `tbot516[bot]`. Image publication uses GitHub's built-in workflow token.
 
 Keep the GHCR package public so installed systems can fetch updates without credentials.
 
 ## Image signing
 
-Installed systems only accept updates from `ghcr.io/tb516/os` that carry a valid signature from this project's key. Other images, such as Bluefin or Dakota, are unaffected and can still be rebased to.
+Installed systems only accept updates from the image repository that carry a valid signature from this project's key. Other images, such as Bluefin or Dakota, are unaffected and can still be rebased to.
 
 The build workflow publishes with `redhat-actions/push-to-registry`, which has Podman sign the image during the push using the `COSIGN_PRIVATE_KEY` Actions secret. Podman stores the signature next to the image in GHCR as a `sha256-<digest>.sig` tag. A cosign step then checks that signature against the public key shipped in the image, so a secret that doesn't match fails the build. The key has no password, because the password would sit in the same secrets store.
 
-`/etc/containers/policy.json` requires that signature for this repository, using the public key at `/etc/pki/containers/personal-os.pub`. `/etc/containers/registries.d/personal-os.yaml` tells bootc and Podman where the signatures are stored. bootc checks the signature with the key from the currently running image before accepting an update, and refuses unsigned images or images signed with another key.
+`/etc/containers/policy.json` requires that signature for this repository, using the public key at `/etc/pki/containers/os-image.pub`. `/etc/containers/registries.d/os-image.yaml` tells bootc and Podman where the signatures are stored. `elements/core/image-signing.bst` writes both files for the repository in `include/image.yml`; the build workflow copies the second one from the built image to sign its push. bootc checks the signature with the key from the currently running image before accepting an update, and refuses unsigned images or images signed with another key.
 
-If signing fails, the build fails. Any tag published without a valid signature is rejected by installed systems, which keep their current image until a later build signs successfully. In an emergency, a system can accept unsigned updates again by removing the `ghcr.io/tb516/os` entry from its local `/etc/containers/policy.json`.
+If signing fails, the build fails. Any tag published without a valid signature is rejected by installed systems, which keep their current image until a later build signs successfully. In an emergency, a system can accept unsigned updates again by removing the image repository's entry from its local `/etc/containers/policy.json`.
 
 To replace the key:
 
-1. Add the new public key next to `personal-os.pub` in `files/system/etc/pki/containers`, change the policy's `keyPath` to a `keyPaths` list with both files, and publish. This image is still signed with the old key, and installed systems that boot it trust either key.
+1. Add the new public key next to `os-image.pub` in `files/system/etc/pki/containers`, change the policy's `keyPath` to a `keyPaths` list with both files, and publish. This image is still signed with the old key, and installed systems that boot it trust either key.
 2. Replace the `COSIGN_PRIVATE_KEY` secret with the new private key, point the build workflow's verification step at the new public key, and publish.
 3. In a later image, remove the old key file and its `keyPaths` entry. A listed key file that is missing makes verification fail.
 
-A system that skipped the step 1 image only trusts the old key. Move it to that image's version tag and reboot, for example `sudo bootc switch --apply ghcr.io/tb516/os:20261022.1`. Once it runs that image, `sudo bootc switch ghcr.io/tb516/os:latest` works again.
+A system that skipped the step 1 image only trusts the old key. Move it to that image's version tag and reboot, for example `sudo bootc switch --apply ghcr.io/OWNER/IMAGE:20261022.1`. Once it runs that image, `sudo bootc switch ghcr.io/OWNER/IMAGE:latest` works again.
 
 ## Adding dependencies
 

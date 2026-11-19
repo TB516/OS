@@ -2,7 +2,7 @@
 
 ## Create an installer
 
-1. Push the project to GitHub and let **Build OS** publish `ghcr.io/tb516/os:latest`. Make the GHCR package public so installed systems can fetch updates without credentials.
+1. Push the project to GitHub and let **Build OS** publish the image repository set in `include/image.yml`. Make the GHCR package public so installed systems can fetch updates without credentials.
 2. Open **Actions → Build installer ISO → Run workflow**, using `main`.
 3. Download the resulting installer prerelease from **Releases**. Follow its instructions to join the numbered ISO parts, verify the checksums and restore the ISO to a USB drive with GNOME Disks.
 
@@ -14,8 +14,8 @@ Each invocation creates a separate prerelease named `installer-<run-id>-<attempt
 
 The workflow checks out a pinned revision of [Dakota's ISO builder](https://github.com/projectbluefin/dakota-iso). Renovate tracks that revision. We reuse its live Containerfile, squashfs builder and UEFI ISO assembler without copying those implementations into this project.
 
-`installer/os/` supplies the image catalog, installer recipe and launcher name. The workflow supplies both upstream image-reference files using our single image; upstream's `nvidia_imgref` name does not imply a second OS edition. It generates the installer's Flatpak app list from `files/system/usr/share/flatpak/preinstall.d/personal-os.preinstall`, so the default app selection is maintained in one place.
+`installer/os/` supplies the image catalog and installer recipe. Its `configure-live.d.sh` hook runs inside the live environment, which is built from the OS image, and adds the OS name from `os-release` and the pulled image reference to the catalog, recipe and installer launcher. The workflow also reads `os-release` from the pulled image to name the ISO, its release and the download instructions in `installer/release-notes.md`. The workflow supplies both upstream image-reference files using our single image; upstream's `nvidia_imgref` name does not imply a second OS edition. It generates the installer's Flatpak app list from `files/system/usr/share/flatpak/preinstall.d/default-apps.preinstall`, so the default app selection is maintained in one place.
 
-The live environment and offline payload use the pulled `latest` image. Installation selects systemd-boot, composefs and Btrfs, with GNOME Initial Setup creating the first account. Installed systems track `ghcr.io/tb516/os:latest` for subsequent updates. Rebuilding the ISO on each OS update is unnecessary.
+The live environment and offline payload use the pulled `latest` image. Installation selects systemd-boot, composefs and Btrfs, with GNOME Initial Setup creating the first account. Installed systems track the image repository's `latest` tag for subsequent updates. Rebuilding the ISO on each OS update is unnecessary.
 
 The upstream builder adjusts install configuration and repackages the offline payload, so the direct bootc VM install does not test this path. See [validation notes](validation.md) for what has been tested.

@@ -7,7 +7,7 @@ sources:
   track: testing
   ref: 49796ed4adddfef859a53155353c5d300387cd90
 - kind: patch
-  path: patches/dakota/personal-os-secure-boot.patch
+  path: patches/dakota/secure-boot-helper.patch
 - kind: patch
   path: patches/dakota/initramfs-firmware.patch
 

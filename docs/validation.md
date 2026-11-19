@@ -16,7 +16,7 @@ Changes are checked with a local build and, when they affect the running system,
 
 ## Verified on hardware
 
-Personal OS runs as a daily desktop on an AMD Ryzen 9000 system with a Radeon RX 7800 XT.
+The OS runs as a daily desktop on an AMD Ryzen 9000 system with a Radeon RX 7800 XT.
 
 - An earlier installer ISO release installed it, with GNOME Initial Setup creating the account. It tracks the published registry image for updates.
 - It boots through the enrolled shim chain with Secure Boot enforced and integrity lockdown. TPM 2.0 is present, and the AMD IOMMU runs in translated mode.

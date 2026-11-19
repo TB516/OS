@@ -28,13 +28,13 @@ A disposable helper VM lets bootc partition a virtual disk without host root acc
 bootc install to-disk /dev/vdb --wipe \
   --composefs-backend --filesystem btrfs --bootloader systemd \
   --generic-image --source-imgref oci:/run/image \
-  --target-imgref localhost/personal-os:dev --skip-fetch-check \
+  --target-imgref localhost/os:dev --skip-fetch-check \
   --karg console=ttyS0,115200 --karg systemd.debug_shell=ttyS1
 ```
 
 After installation, shut down the helper and boot `os.raw` alone with `mise run vm`. The target disk has no dependency on the helper root or the OCI share.
 
-The local origin is a placeholder. Testing upgrades requires selecting a reachable published image, such as `ghcr.io/tb516/os:latest`, as the bootc origin. `--skip-fetch-check` is needed for an unpublished local image.
+The local origin is a placeholder. Testing upgrades requires selecting a reachable published image, such as the image repository's `latest` tag, as the bootc origin. `--skip-fetch-check` is needed for an unpublished local image.
 
 ## Test access and evidence
 

@@ -1,4 +1,4 @@
-# Personal OS
+# Hydatos
 
 A GNOME 51 desktop built on freedesktop-sdk 26.08. The system image uses bootc, systemd-boot and Btrfs. Desktop applications come primarily from Flathub.
 

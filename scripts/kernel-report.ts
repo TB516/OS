@@ -11,7 +11,7 @@ type ScriptInputs = {
 export default async function report({ github, context, core }: ScriptInputs) {
   const repo = context.repo;
   const kernelPath = 'elements/core/dakota-boot.bst';
-  const marker = '<!-- personal-os-kernel-report -->';
+  const marker = '<!-- kernel-report -->';
   const sourceUrl = 'https://github.com/projectbluefin/dakota';
   const registryUrl = 'https://ghcr.io/v2/projectbluefin/dakota';
   let tokenRequest: Promise<{ token: string }> | undefined;

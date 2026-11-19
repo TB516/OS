@@ -1,4 +1,4 @@
-// Personal OS defaults for the niri session.
+// Defaults for the niri session.
 // Customize in ~/.config/niri/config.kdl, which includes this file; new
 // accounts get one with examples. niri's own commented defaults are included
 // first; settings below override them.
