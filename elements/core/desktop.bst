@@ -5,6 +5,7 @@ depends:
 - core/apps.bst
 - dakota.bst:gnome-build-meta.bst:core/meta-gnome-core-os-services.bst
 - core/session.bst
+- niri/session.bst
 - dakota.bst:gnome-build-meta.bst:sdk-platform.bst
 - dakota.bst:gnome-build-meta.bst:core/systemd-presets.bst
 - dakota.bst:gnome-build-meta.bst:gnomeos-deps/preset-all.bst

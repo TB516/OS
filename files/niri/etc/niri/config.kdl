@@ -1,0 +1,89 @@
+// Personal OS defaults for the niri session.
+// Customize in ~/.config/niri/config.kdl, which includes this file; new
+// accounts get one with examples. niri's own commented defaults are included
+// first; settings below override them.
+include "/usr/share/niri/default-config.kdl"
+
+// Noctalia starts as noctalia.service alongside niri.service.
+
+cursor {
+    xcursor-theme "Adwaita"
+}
+
+input {
+    // Keep focus and the mouse on the same monitor, so the launcher and other
+    // popups open where you are: hovering focuses a window (without scrolling
+    // the view), and keyboard focus changes bring the mouse along.
+    focus-follows-mouse max-scroll-amount="0%"
+    warp-mouse-to-focus
+
+    // GNOME's key repeat: start after 500 ms, then about 33 times a second.
+    keyboard {
+        repeat-delay 500
+        repeat-rate 33
+    }
+}
+
+// The shortcut cheat sheet stays on Super+Shift+/ instead of opening at login.
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Small gaps so tiled windows nearly fill the screen, and a thinner focus
+// ring in Adwaita's accent blue. The ring is drawn inside the gaps.
+layout {
+    gaps 6
+    focus-ring {
+        width 2
+        active-color "#3584e4"
+        inactive-color "#505050"
+    }
+}
+
+// Round window corners like GTK's, so the focus ring follows them.
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Noctalia's settings window floats.
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+debug {
+    // Lets Noctalia notifications activate and focus their windows.
+    honor-xdg-activation-with-invalid-serial
+}
+
+binds {
+    Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+Space hotkey-overlay-title="Search Apps" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+S hotkey-overlay-title="Quick Settings" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Shift+Comma hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
+
+    // The GNOME session's shortcuts. Alt+Tab and Super+Tab already open niri's
+    // window switcher.
+    Super+E hotkey-overlay-title="Open Files" { spawn "nautilus" "--new-window"; }
+    Ctrl+Alt+T { spawn "xdg-terminal-exec"; }
+    Alt+F4 { close-window; }
+
+    // Screenshots work like GNOME's with Gradia Capture: Print selects an area
+    // and opens the annotation editor; Shift+Print takes the monitor, Alt+Print
+    // the window. niri's own Ctrl+Print stays.
+    Print hotkey-overlay-title="Take a Screenshot" { spawn-sh "noctalia msg screenshot-region --annotate"; }
+    Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen"; }
+    Alt+Print { spawn-sh "noctalia msg screenshot-window"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+}
