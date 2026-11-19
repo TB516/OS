@@ -46,21 +46,10 @@ depends:
 - dakota.bst:bluefin/composefs-loop-udisks-ignore.bst
 - dakota.bst:bluefin/wireplumber-pcsp.bst
 
-# Terminal, development tools and services.
-- core/flatpak-builder.bst
-- core/docker-compose.bst
+# Terminal and services.
 - core/ghostty.bst
 - dakota.bst:bluefin/xdg-terminal-exec.bst
+- dakota.bst:gnome-build-meta.bst:freedesktop-sdk-extra.bst:components/wl-clipboard.bst
 - dakota.bst:bluefin/tailscale.bst
 - dakota.bst:bluefin/virtualization.bst
-- dakota.bst:gnome-build-meta.bst:freedesktop-sdk-extra.bst:components/distrobox.bst
-- dakota.bst:gnome-build-meta.bst:freedesktop-sdk-extra.bst:components/wl-clipboard.bst
-- dakota.bst:freedesktop-sdk.bst:components/podman.bst
-- dakota.bst:freedesktop-sdk.bst:components/containers-common.bst
-- dakota.bst:freedesktop-sdk.bst:components/git.bst
 - dakota.bst:freedesktop-sdk.bst:components/curl.bst
-
-# C toolchain for building host software against the image's libraries.
-- dakota.bst:freedesktop-sdk.bst:components/gcc.bst
-- dakota.bst:freedesktop-sdk.bst:components/binutils.bst
-- dakota.bst:freedesktop-sdk.bst:components/pkg-config.bst

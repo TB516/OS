@@ -2,6 +2,7 @@ kind: stack
 
 depends:
 - core/desktop.bst
+- core/development.bst
 - core/config.bst
 - core/image-signing.bst
 - core/secure-boot.bst
