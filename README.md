@@ -4,7 +4,7 @@ A GNOME 51 desktop built on freedesktop-sdk 26.08. The system image uses bootc, 
 
 An x86-64-v3 CPU is required, including all AMD Ryzen CPUs and Intel Haswell Core processors or newer. See the [CPU requirements](docs/building.md#requirements) for model exceptions and VM setup.
 
-An experimental niri session with the Noctalia shell can be chosen from the gear menu on the login screen. It shares settings like dark mode with GNOME, so try it with a separate user account. See [the niri session notes](docs/building.md#experimental-niri-session).
+An experimental niri session with the Noctalia shell can be chosen from the gear menu on the login screen. It shares settings like dark mode with GNOME, so try it with a separate user account. See [the niri session notes](docs/system.md#experimental-niri-session).
 
 The OS includes native Ghostty, Podman with Compose support, Distrobox, Tailscale, and QEMU/libvirt. Bazaar installs as a Flatpak after the first boot with an internet connection.
 
@@ -24,4 +24,4 @@ mise run build
 mise run export
 ```
 
-Every build includes the full OS. `mise run export` writes its OCI layout to `build/image`. See the [build guide](docs/building.md) for requirements, image naming and publishing, [VM notes](docs/vm.md) for opening the local test disk, and [validation notes](docs/validation.md) for what has been checked and what remains.
+Every build includes the full OS. `mise run export` writes its OCI layout to `build/image`. See [what's in the OS](docs/system.md) for how the installed system behaves, the [build guide](docs/building.md) for requirements, image naming and publishing, [VM notes](docs/vm.md) for opening the local test disk, and [validation notes](docs/validation.md) for what has been checked and what remains.
