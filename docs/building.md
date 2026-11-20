@@ -89,6 +89,8 @@ BuildStream extracts Docker Compose from the official `docker.io/docker/compose-
 
 `patches/dakota/initramfs-firmware.patch` adds a patch to Dakota's GNOME patch queue that puts firmware requested by built-in kernel drivers into the initramfs. Those drivers load before the root filesystem is mounted, but GNOME's initramfs generator only looked for `.xz` firmware while freedesktop-sdk ships `.zst` or uncompressed files. It also adds `wireless-regdb-bin` to the initramfs. Built-in cfg80211 reads `regulatory.db` once at boot and never retries, so without it Wi-Fi stayed on the restrictive world regulatory domain. Remove the patch when upstream fixes the lookup and dependency.
 
+`patches/dakota/gtk4-layer-shell-introspection.patch` builds Dakota's gtk4-layer-shell with GObject introspection, so the image ships `Gtk4LayerShell-1.0` and `Gtk4SessionLock-1.0` GIR files and typelibs. The shell's runtime, GTKX, generates its bindings from `/usr/share/gir-1.0/Gtk4LayerShell-1.0.gir`. Changing the element rebuilds Ghostty, which links it. Remove the patch when upstream enables introspection.
+
 Python's bundled certifi list is temporarily replaced with a link to the system list. freedesktop-sdk's `ca-certificates` has dropped the `emSign ECC Root CA - G3` and `Comodo AAA Services root` certificates after the eMudhra intermediate key compromise, but its certifi still trusts them. Remove the link once its certifi is 2026.10.19 or newer.
 
 The niri session's elements live under `elements/niri/`. Renovate does not update them. Run `./scripts/bst source track` on them after changing a `track` value; niri's crate list comes from its `Cargo.lock`.
