@@ -12,4 +12,4 @@ sha256sum -c SHA256SUMS
 
 Both checksum checks must pass. Restore `${OS_ID}.iso` onto a USB drive using GNOME Disks' **Restore Disk Image** option. This erases the selected USB drive. Boot it in UEFI mode and open **Install ${OS_NAME}**. Installation erases the disk selected in the installer.
 
-The OS payload is included for offline installation. After installation, create your account through GNOME Initial Setup. With an internet connection, the installed system stages updates from `${IMAGE}` for your next reboot. `image-digest.txt` identifies the source image used for this ISO.
+The OS payload is included for offline installation. Create your account in the installer. With an internet connection, the installed system stages updates from `${IMAGE}` for your next reboot. `image-digest.txt` identifies the source image used for this ISO.

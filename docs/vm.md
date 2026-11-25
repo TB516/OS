@@ -8,7 +8,7 @@ mise run vm
 
 This needs an existing QEMU installation with KVM access and its GTK display backend. `VM_DISPLAY=none mise run vm` runs without a window. The runner uses four virtual CPUs, 8 GiB RAM, a virtio display and user-mode networking. It boots the disk's own kernel through UEFI and systemd-boot. Q35's System Management Mode and protected flash support the bundled Secure Boot firmware; enforcement still depends on enrolled keys and the firmware's Secure Boot setting.
 
-Log in as `tester` with no password. Shut down from the desktop before starting another QEMU process against the same disk.
+A direct install has no account, because the installer's account step is skipped. Create one from the root debug shell described below, for example `useradd -m -G wheel tester` followed by `passwd tester`. Shut down from the desktop before starting another QEMU process against the same disk.
 
 The VM directory is ignored by Git and is not included in a fresh checkout. `mise run vm` opens an already installed disk; it does not build or install the OS. Re-exporting `build/image` also does not update this disk.
 

@@ -56,11 +56,8 @@ config:
     (>):
     # Noctalia ships this unit as a template under its assets; make it a user unit.
     - install -Dm644 '%{install-root}%{datadir}/noctalia/assets/noctalia.service' -t '%{install-root}%{prefix}/lib/systemd/user'
-    # The service already runs the shell, so make the launcher entry open
-    # Settings, and keep it out of GNOME, where it would start a second shell.
+    # The service already runs the shell, so make the launcher entry open Settings.
     - |
       entry='%{install-root}%{datadir}/applications/dev.noctalia.Noctalia.desktop'
-      sed -i -e 's/^Exec=noctalia --daemon$/Exec=noctalia msg settings-open/' \
-        -e 's/^Type=Application$/&\nNotShowIn=GNOME;/' "$entry"
+      sed -i 's/^Exec=noctalia --daemon$/Exec=noctalia msg settings-open/' "$entry"
       grep -qx 'Exec=noctalia msg settings-open' "$entry"
-      grep -qx 'NotShowIn=GNOME;' "$entry"

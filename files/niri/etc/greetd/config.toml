@@ -1,0 +1,9 @@
+# The login screen is ReGreet, inside a niri instance configured only for it.
+# The installer ISO's live session adds an [initial_session] that logs in
+# automatically.
+[terminal]
+vt = 1
+
+[default_session]
+command = "niri -c /etc/greetd/niri.kdl"
+user = "greeter"

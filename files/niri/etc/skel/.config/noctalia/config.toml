@@ -17,7 +17,7 @@ telemetry_enabled = false
 # The first-run wizard would save its own palette over these defaults.
 setup_wizard_enabled = false
 
-# A flat bar across the whole top edge, like GNOME's.
+# A flat bar across the whole top edge.
 [bar.default]
 margin_ends          = 0
 radius               = 0
@@ -31,7 +31,7 @@ end    = ["tray", "network", "volume", "battery", "control-center"]
 hide_when_no_media = true
 hide_when_idle     = true
 
-# Icons only, like GNOME's status area; the percentage shows on hover.
+# Icons only in the status area; the percentage shows on hover.
 [widget.network]
 peek = true
 
@@ -41,7 +41,7 @@ peek = true
 [widget.battery]
 peek = true
 
-# Screenshots go where GNOME and niri save them.
+# Save screenshots to the same directory as niri.
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
 

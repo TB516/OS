@@ -71,9 +71,9 @@ mise run publish ghcr.io/YOUR_ACCOUNT/YOUR_IMAGE:latest
 
 The graph therefore includes Dakota's GNOME-level choices: its Plymouth theme, bootc, Mesa and ffmpeg builds, initramfs modules and dnsmasq fix. Review those when updating the Dakota pin. Normal builds use the committed refs, not the tips of the tracking branches. Use upstream kernel, graphics, firmware and memory defaults, and add overrides only for a demonstrated requirement.
 
-Local stacks own the session, native application selection, boot configuration and image assembly. Files and Disks are native applications in the OS. The runtime omits GNOME Software, native Papers and Sushi, Tour, GNOME user documentation, and Dakota's aggregate configuration. Sushi is installed as a Flatpak for file previews; PDF thumbnails are not included.
+Local stacks own the desktop session, native application selection, boot configuration and image assembly. Files, Disks and Ghostty are native applications in the OS. `core/disks.bst` filters Dakota's Disks artifact to omit GNOME Settings Daemon and its notification helper; review its runtime dependency list when updating Dakota. Sushi is installed as a Flatpak for file previews; PDF thumbnails are not included.
 
-Settings, initial setup and the SDK platform use their upstream recipes. Parental controls and the Yelp Help viewer remain included to avoid maintaining custom recipes for these optional components.
+The SDK platform uses its upstream recipe. The Yelp Help viewer remains included to avoid maintaining a custom recipe for this optional component.
 
 Dakota supplies Ghostty, xdg-terminal-exec, Tailscale, virtualization, the kernel and modules, and three small network/audio/disk integration fixes. Its gaming kernel, swap changes and Homebrew stack are not selected.
 
@@ -91,9 +91,7 @@ BuildStream extracts Docker Compose from the official `docker.io/docker/compose-
 
 `patches/dakota/gtk4-layer-shell-introspection.patch` builds Dakota's gtk4-layer-shell with GObject introspection, so the image ships `Gtk4LayerShell-1.0` and `Gtk4SessionLock-1.0` GIR files and typelibs. The shell's runtime, GTKX, generates its bindings from `/usr/share/gir-1.0/Gtk4LayerShell-1.0.gir`. Changing the element rebuilds Ghostty, which links it. Remove the patch when upstream enables introspection.
 
-Python's bundled certifi list is temporarily replaced with a link to the system list. freedesktop-sdk's `ca-certificates` has dropped the `emSign ECC Root CA - G3` and `Comodo AAA Services root` certificates after the eMudhra intermediate key compromise, but its certifi still trusts them. Remove the link once its certifi is 2026.10.19 or newer.
-
-The niri session's elements live under `elements/niri/`. Renovate does not update them. Run `./scripts/bst source track` on them after changing a `track` value; niri's crate list comes from its `Cargo.lock`.
+The niri session's elements live under `elements/niri/`. Renovate does not update them. Run `./scripts/bst source track` on them after changing a `track` value; the crate lists of niri, greetd and ReGreet come from their `Cargo.lock` files.
 
 ## Boot and installation
 

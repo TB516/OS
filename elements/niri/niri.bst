@@ -22,9 +22,11 @@ depends:
 - dakota.bst:freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
 
 runtime-depends:
-# Screencasting and the file chooser use GNOME's portal; X11 apps use satellite.
+# Screencasting and the file chooser use xdg-desktop-portal-gnome; X11 apps
+# use xwayland-satellite, which runs Xwayland.
 - dakota.bst:gnome-build-meta.bst:core-deps/xdg-desktop-portal-gnome.bst
 - dakota.bst:gnome-build-meta.bst:sdk/xwayland-satellite.bst
+- dakota.bst:freedesktop-sdk.bst:components/xwayland.bst
 
 environment:
   PKG_CONFIG_PATH: /opt/niri-libdisplay-info/lib/%{gcc_triplet}/pkgconfig

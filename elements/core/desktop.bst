@@ -4,8 +4,12 @@ description: Desktop and host services
 depends:
 - core/apps.bst
 - dakota.bst:gnome-build-meta.bst:core/meta-gnome-core-os-services.bst
-- core/session.bst
 - niri/session.bst
+- dakota.bst:gnome-build-meta.bst:core/gvfs-daemon.bst
+- dakota.bst:gnome-build-meta.bst:core/orca.bst
+- dakota.bst:gnome-build-meta.bst:sdk/adwaita-icon-theme.bst
+- dakota.bst:gnome-build-meta.bst:sdk/glib-networking.bst
+- dakota.bst:gnome-build-meta.bst:sdk/gsettings-desktop-schemas.bst
 - dakota.bst:gnome-build-meta.bst:sdk-platform.bst
 - dakota.bst:gnome-build-meta.bst:core/systemd-presets.bst
 - dakota.bst:gnome-build-meta.bst:gnomeos-deps/preset-all.bst
@@ -13,6 +17,10 @@ depends:
 - dakota.bst:gnome-build-meta.bst:core-deps/xdg-desktop-portal-gtk.bst
 - dakota.bst:gnome-build-meta.bst:core-deps/flatpak.bst
 - dakota.bst:gnome-build-meta.bst:core-deps/fwupd.bst
+# Power modes, Thunderbolt device approval and printing.
+- dakota.bst:gnome-build-meta.bst:core-deps/power-profiles-daemon.bst
+- dakota.bst:gnome-build-meta.bst:core-deps/boltd.bst
+- dakota.bst:freedesktop-sdk.bst:components/cups-daemon.bst
 - dakota.bst:gnome-build-meta.bst:gnomeos-deps/flathub-config.bst
 - dakota.bst:gnome-build-meta.bst:gnomeos-deps/journald-config.bst
 - dakota.bst:gnome-build-meta.bst:gnomeos-deps/nm-connectivity-config.bst

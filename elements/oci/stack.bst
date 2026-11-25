@@ -37,8 +37,3 @@ public:
     - rm /usr/lib/tmpfiles.d/home.conf /usr/lib/tmpfiles.d/root.conf
     - sed -i '/^d- \/root /d' /usr/lib/tmpfiles.d/provision.conf
     - truncate -s 0 /etc/machine-id
-    # Temporary: certifi bundles its own CA list, which still trusts the
-    # compromised eMudhra roots that the system list has dropped. Use the
-    # system list instead. Drop once the junction ships certifi 2026.10.19 or
-    # newer.
-    - ln -sf /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem /usr/lib/python3*/site-packages/certifi/cacert.pem

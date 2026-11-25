@@ -1,0 +1,16 @@
+// niri for the login screen: it shows only ReGreet and exits with it, and
+// greetd then starts the chosen session.
+// Disable GTK's desktop-portal lookup: the greeter does not start
+// graphical-session.target, so activating xdg-desktop-portal fails on its
+// Requisite dependency and stalls ReGreet on a blank screen for the D-Bus
+// timeout.
+spawn-sh-at-startup "GTK_USE_PORTAL=0 GDK_DEBUG=no-portals regreet; niri msg action quit --skip-confirmation"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+// No X11 apps run on the login screen.
+xwayland-satellite {
+    off
+}

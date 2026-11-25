@@ -14,6 +14,8 @@ enable global-preset-all.service
 enable update-ca-trust.service
 
 enable flatpak-preinstall.service
+# greetd is the login screen and takes the display-manager.service name.
+enable greetd.service
 # Socket activation starts libvirt when a VM client needs it.
 enable virtqemud.socket
 enable virtnetworkd.socket

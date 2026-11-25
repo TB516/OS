@@ -20,3 +20,12 @@ jq --arg name "$NAME" --arg image "$image" \
     '.default_image = $image | .images[] |= (.name = $name | .imgref = $image | .nvidia_imgref = $image)' \
     "$config/images.json" > "$config/images.json.new"
 mv "$config/images.json.new" "$config/images.json"
+
+# Dakota's setup configures GDM autologin, which this image lacks. Log the
+# live user in through greetd instead; greetd does this once per boot.
+cat >> /etc/greetd/config.toml <<'EOF'
+
+[initial_session]
+command = "niri-session"
+user = "liveuser"
+EOF

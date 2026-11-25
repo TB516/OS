@@ -17,7 +17,7 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
     warp-mouse-to-focus
 
-    // GNOME's key repeat: start after 500 ms, then about 33 times a second.
+    // Start repeating keys after 500 ms, then about 33 times a second.
     keyboard {
         repeat-delay 500
         repeat-rate 33
@@ -67,15 +67,14 @@ binds {
     Mod+Shift+Comma hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
 
-    // The GNOME session's shortcuts. Alt+Tab and Super+Tab already open niri's
+    // Common desktop shortcuts. Alt+Tab and Super+Tab already open niri's
     // window switcher.
     Super+E hotkey-overlay-title="Open Files" { spawn "nautilus" "--new-window"; }
     Ctrl+Alt+T { spawn "xdg-terminal-exec"; }
     Alt+F4 { close-window; }
 
-    // Screenshots work like GNOME's with Gradia Capture: Print selects an area
-    // and opens the annotation editor; Shift+Print takes the monitor, Alt+Print
-    // the window. niri's own Ctrl+Print stays.
+    // Print selects an area and opens the annotation editor; Shift+Print takes
+    // the monitor, Alt+Print the window. niri's own Ctrl+Print stays.
     Print hotkey-overlay-title="Take a Screenshot" { spawn-sh "noctalia msg screenshot-region --annotate"; }
     Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen"; }
     Alt+Print { spawn-sh "noctalia msg screenshot-window"; }
