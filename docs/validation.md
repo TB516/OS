@@ -36,6 +36,6 @@ The OS runs as a daily desktop on an AMD Ryzen 9000 system with a Radeon RX 7800
 - Apply a firmware capsule update through fwupd. EFI refresh and the fwupd shim path have been checked.
 - Test EAC's host service with an actual protected game once Linux v2 support is available. Hardware and VM checks cannot establish Epic's acceptance. See [Secure Boot](secure-boot.md#eac-requirements-and-review-gates).
 - Test Tailscale enrollment, a full libvirt guest installation, browser credential storage and application data across an OS update.
-- Install the niri-only image: the login screen offers only niri, GNOME Initial Setup still creates the first account, and login reaches Noctalia with no failed services.
+- Install the niri-only image: the login screen offers only niri, the installer's account step creates an account that can use `sudo`, and login reaches Noctalia with no failed services.
 - Test Flatpak retries after an offline first boot, preinstall changes across an OS update, and Sushi previews on removable drives and network mounts.
 - Measure Chunkah's layer reuse and CI cost across two builds with a small update.
