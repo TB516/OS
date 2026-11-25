@@ -11,12 +11,6 @@ cursor {
 }
 
 input {
-    // Keep focus and the mouse on the same monitor, so the launcher and other
-    // popups open where you are: hovering focuses a window (without scrolling
-    // the view), and keyboard focus changes bring the mouse along.
-    focus-follows-mouse max-scroll-amount="0%"
-    warp-mouse-to-focus
-
     // Start repeating keys after 500 ms, then about 33 times a second.
     keyboard {
         repeat-delay 500
