@@ -1,5 +1,5 @@
 kind: stack
-description: GNOME desktop and host services
+description: Desktop and host services
 
 depends:
 - core/apps.bst
