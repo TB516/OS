@@ -3,7 +3,7 @@
 variables:
   # A lowercase GHCR repository. CI publishes to it, and installed systems
   # update from its latest tag and only accept images signed for it.
-  image-repository: ghcr.io/tb516/os
+  image-repository: ghcr.io/tb516/hydatos
   image-ref: '%{image-repository}:latest'
   image-name: Hydatos
   image-id: hydatos

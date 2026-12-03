@@ -45,12 +45,20 @@ jobs:
         run: |
           build_epoch="$(date --utc +%s)"
           build_date="$(date --utc --date="@$build_epoch" +%Y%m%d)"
-          build_number="$(
-            skopeo list-tags --creds "$REGISTRY_CREDENTIALS" \
-              "docker://ghcr.io/$IMAGE_NAME" | \
-              jq --arg prefix "$build_date." \
-                '[.Tags[] | select(startswith($prefix)) | ltrimstr($prefix) | tonumber] | (max // 0) + 1'
-          )"
+          if tags_json="$(skopeo list-tags --creds "$REGISTRY_CREDENTIALS" \
+            "docker://ghcr.io/$IMAGE_NAME" 2>tags.err)"; then
+            build_number="$(
+              printf '%s\n' "$tags_json" | \
+                jq --arg prefix "$build_date." \
+                  '[.Tags[] | select(startswith($prefix)) | ltrimstr($prefix) | tonumber] | (max // 0) + 1'
+            )"
+          elif grep -qi 'name unknown' tags.err; then
+            build_number=1
+          else
+            cat tags.err >&2
+            exit 1
+          fi
+          rm -f tags.err
           image_version="$build_date.$build_number"
 
           sed -i "s/^  image-version:.*$/  image-version: '$image_version'/" include/image.yml
