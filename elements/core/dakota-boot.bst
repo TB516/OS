@@ -6,7 +6,7 @@ sources:
   url: ghcr:projectbluefin/dakota
   # renovate: datasource=docker depName=ghcr.io/projectbluefin/dakota
   track: testing
-  ref: sha256:e79a11f5572c14080611e9367c813f4950f7963ac687d165be157be7cecbaaa0
+  ref: sha256:c4a4a7e867a253ef64a6e4c7c8208f6c6f115ced6b3d28d7ee7682966b5d1838
   architecture: amd64
   os: linux
 
