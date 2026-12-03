@@ -1,0 +1,13 @@
+// System defaults for the Hydatos desktop shell.
+// Override in ~/.config/hydatos-shell/settings.jsonc.
+{
+  "$schema": "/usr/lib/hydatos-shell/settings.schema.json",
+  "idle": {
+    "screenOffCommand": ["niri", "msg", "action", "power-off-monitors"]
+  },
+  "wallpaper": {
+    "default": {
+      "path": "/usr/share/backgrounds/hydatos/contours.svg"
+    }
+  }
+}

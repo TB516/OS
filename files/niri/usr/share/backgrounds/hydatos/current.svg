@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101520"/>
+      <stop offset="50%" stop-color="#141c2c"/>
+      <stop offset="100%" stop-color="#101a28"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="38%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#3584e4" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#22577a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#101520" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band1" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#192c47" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#254c80" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1a3d5c" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="band2" x1="0" y1="0.2" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#234f8a" stop-opacity="0.65"/>
+      <stop offset="48%" stop-color="#3584e4" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#2a7b8c" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="band3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142133" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#182d47" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#122130" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="lift" x="-5%" y="-10%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="28" flood-color="#05080f" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <rect width="3840" height="2160" fill="url(#ambient)"/>
+
+  <path d="M-200,520 C720,180 1580,920 2640,560 C3240,355 3620,180 4040,120 L4040,1360 C3420,1520 2680,1040 1760,1340 C980,1595 360,1280 -200,1440 Z" fill="url(#band1)" filter="url(#lift)"/>
+  <path d="M-200,980 C680,680 1440,1340 2440,980 C3100,740 3560,920 4040,760 L4040,1680 C3380,1860 2560,1440 1620,1740 C860,1980 280,1660 -200,1780 Z" fill="url(#band2)" filter="url(#lift)"/>
+  <path d="M-200,1480 C760,1220 1580,1740 2580,1460 C3220,1280 3640,1520 4040,1380 L4040,2360 L-200,2360 Z" fill="url(#band3)" filter="url(#lift)"/>
+</svg>

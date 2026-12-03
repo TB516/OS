@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Screenshot
-Comment=Select an area of the screen, then annotate, copy or save it
-Keywords=snip;snipping;capture;screen;grab;print;
-Icon=applets-screenshooter-symbolic
-Exec=noctalia msg screenshot-region --annotate
-Terminal=false
-Categories=Utility;

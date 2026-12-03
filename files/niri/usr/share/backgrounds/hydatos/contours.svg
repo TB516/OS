@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111622"/>
+      <stop offset="100%" stop-color="#0e141f"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162033"/>
+      <stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2a44"/>
+      <stop offset="100%" stop-color="#16263d"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f385c"/>
+      <stop offset="100%" stop-color="#1a3250"/>
+    </linearGradient>
+    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#254878"/>
+      <stop offset="100%" stop-color="#1d3f66"/>
+    </linearGradient>
+    <linearGradient id="c5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c5c99"/>
+      <stop offset="100%" stop-color="#214f7d"/>
+    </linearGradient>
+    <linearGradient id="c6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e6f9e"/>
+      <stop offset="100%" stop-color="#215c7a"/>
+    </linearGradient>
+    <linearGradient id="c7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#286578"/>
+      <stop offset="100%" stop-color="#1c4a5e"/>
+    </linearGradient>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="22" flood-color="#05080f" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+
+  <!-- Sweeping organic depth contours from bottom-left to top-right -->
+  <path d="M-200,1520 C380,1410 740,1040 1240,860 C1760,670 2180,760 2720,440 C3140,190 3440,-40 4040,-120 L4040,2360 L-200,2360 Z" fill="url(#c1)"/>
+  <path d="M-200,1860 C340,1740 780,1420 1260,1180 C1760,930 2260,1010 2820,690 C3280,430 3560,140 4040,40 L4040,2360 L-200,2360 Z" fill="url(#c2)" filter="url(#soft)"/>
+  <path d="M180,2360 C620,1980 1020,1640 1520,1420 C2060,1180 2500,1240 3020,920 C3440,660 3680,420 4040,310 L4040,2360 Z" fill="url(#c3)" filter="url(#soft)"/>
+  <path d="M760,2360 C1140,2020 1480,1740 1940,1560 C2440,1360 2820,1410 3320,1120 C3640,930 3820,760 4040,660 L4040,2360 Z" fill="url(#c4)" filter="url(#soft)"/>
+  <path d="M1420,2360 C1760,2060 2060,1840 2480,1690 C2920,1530 3240,1540 3640,1300 C3840,1180 3940,1080 4040,1020 L4040,2360 Z" fill="url(#c5)" filter="url(#soft)"/>
+  <path d="M2140,2360 C2440,2100 2720,1940 3100,1810 C3460,1685 3720,1660 4040,1480 L4040,2360 Z" fill="url(#c6)" filter="url(#soft)"/>
+  <path d="M2860,2360 C3120,2140 3400,2010 3740,1900 C3880,1855 3960,1825 4040,1790 L4040,2360 Z" fill="url(#c7)" filter="url(#soft)"/>
+
+  <!-- Subtle top-left quiet contour so upper-left isn't totally empty -->
+  <path d="M-200,-120 L1320,-120 C1120,140 840,340 480,480 C180,600 -20,740 -200,880 Z" fill="#151f31" opacity="0.72"/>
+  <path d="M-200,-120 L760,-120 C580,80 360,210 100,320 C-20,370 -120,420 -200,480 Z" fill="#192840" opacity="0.65"/>
+</svg>

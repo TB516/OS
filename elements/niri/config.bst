@@ -1,5 +1,5 @@
 kind: import
-description: Default niri and Noctalia configuration
+description: Default niri and Hydatos shell configuration
 
 sources:
 - kind: local

@@ -1,6 +1,6 @@
 # Hydatos
 
-A niri desktop with the Noctalia shell, built on freedesktop-sdk 26.08 with GNOME 51's apps and libraries. The system image uses bootc, systemd-boot and Btrfs. Desktop applications come primarily from Flathub.
+A niri desktop with the Hydatos shell, built on freedesktop-sdk 26.08 with GNOME 51's apps and libraries. The system image uses bootc, systemd-boot and Btrfs. Desktop applications come primarily from Flathub.
 
 An x86-64-v3 CPU is required, including all AMD Ryzen CPUs and Intel Haswell Core processors or newer. See the [CPU requirements](docs/building.md#requirements) for model exceptions and VM setup.
 
