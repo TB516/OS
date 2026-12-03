@@ -10,6 +10,7 @@ on:
       - files/**
       - include/**
       - patches/**
+      - plugins/**
       - scripts/bst
 
 permissions:
