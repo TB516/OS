@@ -21,7 +21,6 @@ config:
     # Sign only upstream; consume the published signatures here.
     secure_boot_signing: false
   overrides:
-    gnome-build-meta.bst:core/meta-gnome-core-apps.bst: core/apps.bst
     gnome-build-meta.bst:oci/integration/os-release.bst: core/os-release.bst
     # Share the published kernel/modules between the OS and its initramfs.
     gnome-build-meta.bst:gnomeos/initramfs/signed-modules.bst: core/dakota-boot.bst

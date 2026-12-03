@@ -67,13 +67,13 @@ mise run publish ghcr.io/YOUR_ACCOUNT/YOUR_IMAGE:latest
 
 ## Dependency ownership
 
-`elements/dakota.bst` pins a commit on Dakota's `testing` branch and is the only base pin. Dakota's rolling `next` branch follows GNOME's development branch and is not used. Dakota owns the GNOME and freedesktop-sdk junctions, including their patch queues and overrides, so our artifacts match the ones Dakota's CI pushes to the Bluefin cache. Local elements refer to them as `dakota.bst:gnome-build-meta.bst:…` and `dakota.bst:freedesktop-sdk.bst:…`. Our junction settings override the GNOME apps list, os-release and boot modules inside Dakota's GNOME junction. Dakota and GNOME share the top-level plugin junctions. The freedesktop-sdk project's internal plugins retain their upstream isolation.
+`elements/dakota.bst` pins a commit on Dakota's `testing` branch and is the only base pin. Dakota's rolling `next` branch follows GNOME's development branch and is not used. Dakota owns the GNOME and freedesktop-sdk junctions, including their patch queues and overrides, so our artifacts match the ones Dakota's CI pushes to the Bluefin cache. Local elements refer to them as `dakota.bst:gnome-build-meta.bst:…` and `dakota.bst:freedesktop-sdk.bst:…`. Our junction settings override `os-release` and the boot modules inside Dakota's GNOME junction. Dakota and GNOME share the top-level plugin junctions. The freedesktop-sdk project's internal plugins retain their upstream isolation.
 
-The graph therefore includes Dakota's GNOME-level choices: its Plymouth theme, bootc, Mesa and ffmpeg builds, initramfs modules and dnsmasq fix. Review those when updating the Dakota pin. Normal builds use the committed refs, not the tips of the tracking branches. Use upstream kernel, graphics, firmware and memory defaults, and add overrides only for a demonstrated requirement.
+The graph therefore includes Dakota's GNOME-level choices: its bootc, Mesa and ffmpeg builds, initramfs modules and dnsmasq fix. Review those when updating the Dakota pin. Normal builds use the committed refs, not the tips of the tracking branches. Use upstream kernel, graphics, firmware and memory defaults, and add overrides only for a demonstrated requirement.
 
 Local stacks own the desktop session, native application selection, boot configuration and image assembly. Files, Disks and Ghostty are native applications in the OS. `core/disks.bst` filters Dakota's Disks artifact to omit GNOME Settings Daemon and its notification helper; review its runtime dependency list when updating Dakota. Sushi is installed as a Flatpak for file previews; PDF thumbnails are not included.
 
-The SDK platform uses its upstream recipe. The Yelp Help viewer remains included to avoid maintaining a custom recipe for this optional component.
+`core/desktop.bst` builds on `freedesktop-sdk`'s base platform plus the specific GNOME libraries and fonts the desktop needs, rather than the full GNOME SDK platform, and strips the GTK, libadwaita and librest demo apps that come from keeping the `devel` domain for host builds.
 
 Dakota supplies Ghostty, xdg-terminal-exec, Tailscale, virtualization, the kernel and modules, and three small network/audio/disk integration fixes. Its gaming kernel, swap changes and Homebrew stack are not selected.
 
