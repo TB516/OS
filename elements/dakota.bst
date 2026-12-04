@@ -10,8 +10,6 @@ sources:
   path: patches/dakota/secure-boot-helper.patch
 - kind: patch
   path: patches/dakota/initramfs-firmware.patch
-- kind: patch
-  path: patches/dakota/gtk4-layer-shell-introspection.patch
 
 config:
   options:

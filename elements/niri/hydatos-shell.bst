@@ -10,6 +10,7 @@ build-depends:
 depends:
 - core/nodejs.bst
 - dakota.bst:bluefin/gtk4-layer-shell.bst
+- niri/gtk4-layer-shell-gir.bst
 - dakota.bst:gnome-build-meta.bst:sdk/gtk.bst
 - dakota.bst:gnome-build-meta.bst:sdk/libadwaita.bst
 - dakota.bst:gnome-build-meta.bst:core-deps/NetworkManager.bst

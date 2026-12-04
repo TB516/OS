@@ -89,7 +89,7 @@ BuildStream extracts Docker Compose from the official `docker.io/docker/compose-
 
 `patches/dakota/initramfs-firmware.patch` adds a patch to Dakota's GNOME patch queue that puts firmware requested by built-in kernel drivers into the initramfs. Those drivers load before the root filesystem is mounted, but GNOME's initramfs generator only looked for `.xz` firmware while freedesktop-sdk ships `.zst` or uncompressed files. It also adds `wireless-regdb-bin` to the initramfs. Built-in cfg80211 reads `regulatory.db` once at boot and never retries, so without it Wi-Fi stayed on the restrictive world regulatory domain. Remove the patch when upstream fixes the lookup and dependency.
 
-`patches/dakota/gtk4-layer-shell-introspection.patch` builds Dakota's gtk4-layer-shell with GObject introspection, so the image ships `Gtk4LayerShell-1.0` and `Gtk4SessionLock-1.0` GIR files and typelibs. The shell's runtime, GTKX, generates its bindings from `/usr/share/gir-1.0/Gtk4LayerShell-1.0.gir`. Changing the element rebuilds Ghostty, which links it. Remove the patch when upstream enables introspection.
+`niri/gtk4-layer-shell-gir.bst` builds only the `Gtk4LayerShell-1.0` and `Gtk4SessionLock-1.0` GIR files and typelibs alongside Dakota's unpatched `gtk4-layer-shell` library, so Ghostty stays cache-compatible with Bluefin's artifact cache. The shell's runtime, GTKX, generates its bindings from `/usr/share/gir-1.0/Gtk4LayerShell-1.0.gir`. Remove this element when upstream enables introspection.
 
 The niri session's elements live under `elements/niri/`. Renovate does not update them. Run `./scripts/bst source track` on them after changing a `track` value; the crate lists of niri, greetd and ReGreet come from their `Cargo.lock` files.
 
