@@ -5,7 +5,8 @@ Changes are checked with a local build and, when they affect the running system,
 ## Verified in VMs
 
 - The image builds, passes `bootc container lint`, installs with bootc's composefs backend, Btrfs and systemd-boot, and boots through UEFI with no failed services.
-- Password login and changes in `/etc`, `/var` and the home directory survive a reboot.
+- `systemd-homed` first-boot account creation prompts on the console when no regular user exists, adds the first user to `wheel`, `libvirt` and `dialout`, and automatically skips on subsequent boots.
+- Password login through ReGreet/`greetd` unlocks the `systemd-homed` LUKS Btrfs home area, copies `/etc/skel/.config/niri/config.kdl`, starts `niri`, `hydatos-shell`, `wl-clip-persist` and `oo7-daemon` with no failed units, auto-allocates `/etc/subuid` and `/etc/subgid` for rootless Podman, supports `sudo` and passwordless `libvirt`, unlocks a `homectl lock`ed home via `hydatos-shell-pam`, and preserves changes across reboot.
 - Secure Boot enrollment and enforced boot work through Microsoft-trusted shim. Firmware rejects a bootloader launch that bypasses shim, the kernel rejects an unsigned module, and the maintenance service restores stale or missing EFI files. Dakota's checker reports eight passes and two waits for key recognition. See [Secure Boot](secure-boot.md).
 - NetworkManager and resolved provide networking. Rootless Podman, `podman compose` and Distrobox work alongside firewalld.
 - Libvirt's default network starts with dnsmasq, and a KVM guest boots through libvirt. Tailscale starts and waits for enrollment.
@@ -35,6 +36,6 @@ The OS runs as a daily desktop on an AMD Ryzen 9000 system with a Radeon RX 7800
 - Apply a firmware capsule update through fwupd. EFI refresh and the fwupd shim path have been checked.
 - Test EAC's host service with an actual protected game once Linux v2 support is available. Hardware and VM checks cannot establish Epic's acceptance. See [Secure Boot](secure-boot.md#eac-requirements-and-review-gates).
 - Test Tailscale enrollment, a full libvirt guest installation, browser credential storage and application data across an OS update.
-- Install the current image: ReGreet logs in to niri and the live ISO logs in automatically, the installer's account step creates an account that can use `sudo`, and login reaches the Hydatos shell with no failed services.
+- Install the current image on physical hardware: live ISO autologin works, `systemd-homed-firstboot` is visible on VT1 under Plymouth when no account exists yet, and ReGreet login reaches the Hydatos shell with no failed services.
 - Test Flatpak retries after an offline first boot, preinstall changes across an OS update, and Sushi previews on removable drives and network mounts.
 - Measure Chunkah's layer reuse and CI cost across two builds with a small update.
