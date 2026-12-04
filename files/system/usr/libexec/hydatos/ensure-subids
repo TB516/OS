@@ -1,0 +1,56 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+# Allocate a 65536-ID subordinate range in /etc/subuid and /etc/subgid for
+# human accounts (including systemd-homed users) that do not have one yet.
+
+uid="${1:-}"
+[[ "$uid" =~ ^[0-9]+$ ]] || exit 0
+(( uid >= 1000 && uid <= 60513 )) || exit 0
+
+entry="$(getent passwd "$uid" || true)"
+[[ -n "$entry" ]] || exit 0
+user="${entry%%:*}"
+
+mkdir -p /run/lock
+exec 9>/run/lock/hydatos-subids.lock
+flock 9
+
+for file in /etc/subuid /etc/subgid; do
+    if [[ ! -e "$file" ]]; then
+        install -m 0644 /dev/null "$file"
+    fi
+done
+
+has_entry() {
+    awk -F: -v u="$user" -v id="$uid" '
+        $1 == u || $1 == id { found = 1; exit }
+        END { exit !found }
+    ' "$1"
+}
+
+if has_entry /etc/subuid && has_entry /etc/subgid; then
+    exit 0
+fi
+
+# Pick the next unused 65536-ID range starting at /etc/login.defs's SUB_UID_MIN
+# (100000), keeping subuid and subgid aligned when neither file has an entry yet.
+next="$(
+    awk -F: '
+        BEGIN { max = 100000 }
+        NF >= 3 && $2 ~ /^[0-9]+$/ && $3 ~ /^[0-9]+$/ {
+            end = $2 + $3
+            if (end > max) max = end
+        }
+        END { print max }
+    ' /etc/subuid /etc/subgid
+)"
+
+for file in /etc/subuid /etc/subgid; do
+    if ! has_entry "$file"; then
+        if [[ -s "$file" && "$(tail -c 1 "$file" | wc -l)" -eq 0 ]]; then
+            printf '\n' >> "$file"
+        fi
+        printf '%s:%s:65536\n' "$user" "$next" >> "$file"
+    fi
+done

@@ -53,7 +53,7 @@ sudo bootc upgrade
 sudo bootc rollback
 ```
 
-The definition also enables background bootc staging for the next user-initiated reboot. See [automation](automation.md#setup) for the schedule. Flatpak updates are separate; use Bazaar or `flatpak update`. GNOME sysupdate units remain disabled. The image also disables homed's main, activation and first-boot services for conventional account creation. The first-boot service must be disabled explicitly because its `Also=` setting can re-enable homed when presets are applied. OS updates do not manage a user's mise executable or tools.
+The definition also enables background bootc staging for the next user-initiated reboot. See [automation](automation.md#setup) for the schedule. Flatpak updates are separate; use Bazaar or `flatpak update`. GNOME sysupdate units remain disabled. User accounts use `systemd-homed` (`systemd-homed.service`, `systemd-homed-activate.service` and `systemd-homed-firstboot.service`). On a fresh install with no regular user yet, `systemd-homed-firstboot` prompts on the console for the first account and adds it to `wheel`, `libvirt` and `dialout`. A `user@.service` pre-start hook (`/usr/libexec/hydatos/ensure-subids`) allocates a 65,536-ID range in `/etc/subuid` and `/etc/subgid` for human accounts that lack one so rootless Podman and Distrobox work with `systemd-homed`. OS updates do not manage a user's mise executable or tools.
 
 ## niri session
 

@@ -29,3 +29,7 @@ cat >> /etc/greetd/config.toml <<'EOF'
 command = "niri-session"
 user = "liveuser"
 EOF
+
+# Never block the live session on the first-boot account prompt.
+mkdir -p /etc/systemd/system
+ln -sf /dev/null /etc/systemd/system/systemd-homed-firstboot.service
