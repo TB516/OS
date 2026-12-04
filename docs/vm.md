@@ -8,7 +8,7 @@ mise run vm
 
 This needs an existing QEMU installation with KVM access and its GTK display backend. `VM_DISPLAY=none mise run vm` runs without a window. The runner uses four virtual CPUs, 8 GiB RAM, a virtio display and user-mode networking. It boots the disk's own kernel through UEFI and systemd-boot. Q35's System Management Mode and protected flash support the bundled Secure Boot firmware; enforcement still depends on enrolled keys and the firmware's Secure Boot setting.
 
-Log in as `tester` with no password. Shut down through GNOME before starting another QEMU process against the same disk.
+A direct install has no account, because the installer's account step is skipped. Create one from the root debug shell described below, for example `useradd -m -G wheel tester` followed by `passwd tester`. Shut down from the desktop before starting another QEMU process against the same disk.
 
 The VM directory is ignored by Git and is not included in a fresh checkout. `mise run vm` opens an already installed disk; it does not build or install the OS. Re-exporting `build/image` also does not update this disk.
 
@@ -28,13 +28,13 @@ A disposable helper VM lets bootc partition a virtual disk without host root acc
 bootc install to-disk /dev/vdb --wipe \
   --composefs-backend --filesystem btrfs --bootloader systemd \
   --generic-image --source-imgref oci:/run/image \
-  --target-imgref localhost/personal-os:dev --skip-fetch-check \
+  --target-imgref localhost/os:dev --skip-fetch-check \
   --karg console=ttyS0,115200 --karg systemd.debug_shell=ttyS1
 ```
 
 After installation, shut down the helper and boot `os.raw` alone with `mise run vm`. The target disk has no dependency on the helper root or the OCI share.
 
-The local origin is a placeholder. Testing upgrades requires selecting a reachable published image, such as `ghcr.io/tb516/os:latest`, as the bootc origin. `--skip-fetch-check` is needed for an unpublished local image.
+The local origin is a placeholder. Testing upgrades requires selecting a reachable published image, such as the image repository's `latest` tag, as the bootc origin. `--skip-fetch-check` is needed for an unpublished local image.
 
 ## Test access and evidence
 

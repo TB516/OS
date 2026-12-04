@@ -5,6 +5,5 @@ build-depends:
 
 config:
   exclude:
-  - devel
   - debug
   - static-blocklist

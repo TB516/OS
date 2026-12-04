@@ -1,7 +1,11 @@
-# Installers must also use this reference as the installed tracking origin.
+# The OS name and published image are set only here. Builds, CI and the
+# installer read them from these variables or from the image's os-release.
 variables:
-  image-ref: ghcr.io/tb516/os:latest
-  image-name: Personal OS
-  image-id: personal-os
+  # A lowercase GHCR repository. CI publishes to it, and installed systems
+  # update from its latest tag and only accept images signed for it.
+  image-repository: ghcr.io/tb516/hydatos
+  image-ref: '%{image-repository}:latest'
+  image-name: Hydatos
+  image-id: hydatos
   image-version: '51.0'
   go-arch: amd64

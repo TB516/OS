@@ -1,0 +1,28 @@
+# Use conventional accounts and bootc deployments.
+disable systemd-homed.service
+disable systemd-homed-activate.service
+# Its Also= setting would otherwise re-enable homed during preset-all.
+disable systemd-homed-firstboot.service
+disable systemd-sysupdate*.service
+disable systemd-sysupdate*.timer
+enable bootc-fetch-apply-updates.timer
+# Maintain the shim chain after Dakota key enrollment.
+enable dakota-secure-boot-update.service
+enable systemd-resolved.service
+enable global-preset-all.service
+# Apply image certificate changes on systems with local CA changes.
+enable update-ca-trust.service
+
+enable flatpak-preinstall.service
+# greetd is the login screen and takes the display-manager.service name.
+enable greetd.service
+# Socket activation starts libvirt when a VM client needs it.
+enable virtqemud.socket
+enable virtnetworkd.socket
+enable virtstoraged.socket
+enable virtnodedevd.socket
+enable virtnwfilterd.socket
+enable virtsecretd.socket
+enable virtinterfaced.socket
+enable virtlogd.socket
+enable virtlockd.socket

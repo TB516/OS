@@ -5,7 +5,6 @@ build-depends:
 - dakota.bst:freedesktop-sdk.bst:components/fakecap.bst
 - dakota.bst:freedesktop-sdk.bst:components/oci-builder.bst
 - dakota.bst:freedesktop-sdk.bst:components/glib.bst
-- dakota.bst:gnome-build-meta.bst:core-deps/dconf.bst
 - dakota.bst:freedesktop-sdk.bst:vm/prepare-image.bst
 - oci/init-scripts.bst
 - filename: oci/filesystem.bst
@@ -41,7 +40,6 @@ config:
       cp -a /layer/usr/etc/. /layer/etc/
       rm -rf /layer/usr/etc
     fi
-  - dconf update /layer/etc/dconf/db
   - ldconfig -r /layer -f /layer/etc/ld.so.conf
   - |
     cd "%{install-root}"

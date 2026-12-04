@@ -1,0 +1,86 @@
+// Defaults for the niri session.
+// Customize in ~/.config/niri/config.kdl, which includes this file; new
+// accounts get one with examples. niri's own commented defaults are included
+// first; settings below override them.
+include "/usr/share/niri/default-config.kdl"
+
+// The Hydatos shell starts as hydatos-shell.service alongside niri.service.
+
+cursor {
+    xcursor-theme "Adwaita"
+}
+
+input {
+    // Start repeating keys after 500 ms, then about 33 times a second.
+    keyboard {
+        repeat-delay 500
+        repeat-rate 33
+    }
+
+    // Flat turns off pointer acceleration for external mice; touchpads use
+    // their own block.
+    mouse {
+        accel-profile "flat"
+    }
+}
+
+// The shortcut cheat sheet stays on Super+Shift+/ instead of opening at login.
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Don't open overview when the pointer bumps the top-left corner.
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// Small gaps so tiled windows nearly fill the screen, and a thinner focus
+// ring in Adwaita's accent blue. The ring is drawn inside the gaps.
+layout {
+    gaps 6
+    focus-ring {
+        width 2
+        active-color "#3584e4"
+        inactive-color "#505050"
+    }
+}
+
+// Round window corners like GTK's, so the focus ring follows them.
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+debug {
+    // Lets Hydatos shell notifications activate and focus their windows.
+    honor-xdg-activation-with-invalid-serial
+}
+
+binds {
+    Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+Space hotkey-overlay-title="Search Apps" { spawn "hydatos-shell" "launcher" "toggle"; }
+    Mod+D { spawn "hydatos-shell" "launcher" "toggle"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "hydatos-shell" "lock"; }
+
+    // Common desktop shortcuts. Alt+Tab and Super+Tab already open niri's
+    // window switcher.
+    Super+E hotkey-overlay-title="Open Files" { spawn "nautilus" "--new-window"; }
+    Ctrl+Alt+T { spawn "xdg-terminal-exec"; }
+    Alt+F4 { close-window; }
+
+    // Print, Ctrl+Print and Alt+Print come from niri's default-config.kdl;
+    // also bind Shift+Print for a full-screen shot.
+    Shift+Print { screenshot-screen; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "hydatos-shell" "volume" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "hydatos-shell" "volume" "down"; }
+    XF86AudioMute        allow-when-locked=true { spawn "hydatos-shell" "volume" "mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "hydatos-shell" "mic" "mute"; }
+    XF86AudioPlay        allow-when-locked=true { spawn "hydatos-shell" "media" "play-pause"; }
+    XF86AudioNext        allow-when-locked=true { spawn "hydatos-shell" "media" "next"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "hydatos-shell" "media" "previous"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "hydatos-shell" "brightness" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "hydatos-shell" "brightness" "down"; }
+}

@@ -17,12 +17,15 @@ jobs:
     permissions:
       contents: write
       packages: read
-    env:
-      IMAGE: ghcr.io/tb516/os:latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Read image repository
+        run: |
+          image_repository="$(sed -n 's/^  image-repository: //p' include/image.yml)"
+          echo "IMAGE=$image_repository:latest" >> "$GITHUB_ENV"
 
       - name: Check out Dakota's ISO builder
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,18 +54,28 @@ jobs:
           sudo podman pull "$IMAGE"
           mkdir -p build/release
           sudo podman image inspect "$IMAGE" --format '{{.Digest}}' > build/release/image-digest.txt
+          # Name the ISO and release after the OS in the image.
+          sudo podman run --rm --pull=never "$IMAGE" cat /usr/lib/os-release > build/os-release
+          . build/os-release
+          printf 'OS_NAME=%s\nOS_ID=%s\n' "$NAME" "$ID" >> "$GITHUB_ENV"
 
       - name: Configure and build the live environment
         run: |
-          cp -r installer/os build/installer/live/src/os
+          # Dakota's live Containerfile builds from ghcr.io/<REGISTRY>/<TARGET>:<TAG>
+          # and reads our installer config from src/<TARGET>.
+          path="${IMAGE#ghcr.io/}"
+          path="${path%:latest}"
+          registry="${path%%/*}"
+          target="${path#*/}"
+          cp -r installer/os "build/installer/live/src/$target"
           for name in base_imgref nvidia_imgref; do
-            printf '%s\n' "$IMAGE" > "build/installer/live/src/os/$name"
+            printf '%s\n' "$IMAGE" > "build/installer/live/src/$target/$name"
           done
           sed -n 's/^\[Flatpak Preinstall \(.*\)\]$/\1/p' \
-            files/system/usr/share/flatpak/preinstall.d/personal-os.preinstall \
+            files/system/usr/share/flatpak/preinstall.d/default-apps.preinstall \
             > build/installer/live/src/flatpaks
           sudo podman build --cap-add sys_admin --security-opt label=disable --layers \
-            --build-arg REGISTRY=tb516 --build-arg TARGET=os --build-arg TAG=latest \
+            --build-arg REGISTRY="$registry" --build-arg TARGET="$target" --build-arg TAG=latest \
             -t localhost/os-installer -f build/installer/live/Containerfile build/installer/live
 
       - name: Assemble the offline installer ISO
@@ -72,23 +85,24 @@ jobs:
           sudo env SUPERISO_TMPDIR=/var/iso-build SUPERISO_COMPRESSION=release \
             bash scripts/build-live-squashfs.sh --oci-image "$IMAGE" \
             localhost/os-installer /var/iso-build/rootfs.sfs /var/iso-build/boot.tar
-          sudo env TMPDIR=/var/iso-build bash live/src/build-iso.sh --title 'Personal OS Live' \
-            /var/iso-build/boot.tar /var/iso-build/rootfs.sfs ../release/personal-os.iso
-          sudo chown "$USER:$USER" ../release/personal-os.iso
+          sudo env TMPDIR=/var/iso-build bash live/src/build-iso.sh --title "$OS_NAME Live" \
+            /var/iso-build/boot.tar /var/iso-build/rootfs.sfs "../release/$OS_ID.iso"
+          sudo chown "$USER:$USER" "../release/$OS_ID.iso"
 
       - name: Prepare release downloads
         working-directory: build/release
         run: |
-          sha256sum personal-os.iso > SHA256SUMS
+          sha256sum "$OS_ID.iso" > SHA256SUMS
           # GitHub limits each release asset to less than 2 GiB.
-          split --bytes=1900M --numeric-suffixes personal-os.iso personal-os.iso.part-
-          sha256sum personal-os.iso.part-* > PARTS-SHA256SUMS
-          rm personal-os.iso
+          split --bytes=1900M --numeric-suffixes "$OS_ID.iso" "$OS_ID.iso.part-"
+          sha256sum "$OS_ID.iso.part-"* > PARTS-SHA256SUMS
+          rm "$OS_ID.iso"
 
       - name: Publish installer prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          envsubst '$OS_NAME $OS_ID $IMAGE' < installer/release-notes.md > build/release-notes.md
           gh release create "installer-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" build/release/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title 'Personal OS installer' --notes-file installer/release-notes.md
+            --title "$OS_NAME installer" --notes-file build/release-notes.md

@@ -1,0 +1,35 @@
+// Your niri settings. niri applies changes as soon as you save this file.
+// The system defaults load first; anything below overrides them.
+include "/etc/niri/config.kdl"
+
+// Apps that float at their own size. To find a window's app-id and
+// title, run `niri msg pick-window` and click the window.
+// window-rule {
+//     match app-id="org.gnome.Calculator"
+//     match title="^Picture-in-Picture$"
+//     open-floating true
+// }
+
+// Apps that open maximized to the screen edges.
+// window-rule {
+//     match app-id="firefox"
+//     open-maximized-to-edges true
+// }
+
+// Mouse speed, from -1.0 to 1.0.
+// input {
+//     mouse {
+//         accel-speed 0.0
+//         // accel-profile "flat"
+//     }
+// }
+
+// Monitor layout. `niri msg outputs` lists the names and modes.
+// Positions are in logical pixels, after scaling.
+// output "DP-1" {
+//     position x=0 y=0
+// }
+// output "HDMI-A-1" {
+//     position x=2560 y=0
+//     // scale 1.25
+// }

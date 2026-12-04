@@ -1,14 +1,13 @@
-From: Personal OS maintainers
 Subject: [PATCH] Add built-in driver firmware to Dakota's GNOME initramfs
 
 Dakota owns our GNOME junction, so carry the fix as one more patch in its
 gnome-build-meta queue. The queued patch explains the change itself.
 
-diff --git a/patches/gnome-build-meta/personal-os-initramfs-firmware.patch b/patches/gnome-build-meta/personal-os-initramfs-firmware.patch
+diff --git a/patches/gnome-build-meta/local-initramfs-firmware.patch b/patches/gnome-build-meta/local-initramfs-firmware.patch
 new file mode 100644
 index 0000000..9269048
 --- /dev/null
-+++ b/patches/gnome-build-meta/personal-os-initramfs-firmware.patch
++++ b/patches/gnome-build-meta/local-initramfs-firmware.patch
 @@ -0,0 +1,51 @@
 +Upstream-Status: Pending
 +Exit: Drop when gnome-build-meta's initramfs ships firmware for built-in drivers.
