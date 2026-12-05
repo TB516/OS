@@ -47,9 +47,9 @@ layout {
     }
 }
 
-// Round window corners like GTK's, so the focus ring follows them.
+// Round window corners like Adwaita's 15px, so the focus ring follows them.
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 15
     clip-to-geometry true
 }
 

@@ -6,16 +6,17 @@ ConditionPathExists=!%h/.local/bin/mise
 StartLimitIntervalSec=0
 
 [Service]
-Type=oneshot
+# network-online.target only exists for system services, so the service waits
+# for NetworkManager itself. It does that inside ExecStart with Type=exec, so
+# the wait never holds up the rest of the user session.
+Type=exec
 RuntimeDirectory=mise-bootstrap
 Environment=MISE_INSTALL_PATH=%h/.local/bin/mise
 Environment=MISE_INSTALL_HELP=0
-ExecStart=/usr/bin/curl --fail --silent --show-error --location --connect-timeout 30 --max-time 120 --output %t/mise-bootstrap/install.sh https://mise.run
-ExecStart=/usr/bin/sh %t/mise-bootstrap/install.sh
-RemainAfterExit=yes
+ExecStart=/usr/bin/sh -c '/usr/bin/nm-online --quiet --timeout=3600 && /usr/bin/curl --fail --silent --show-error --location --connect-timeout 30 --max-time 120 --output %t/mise-bootstrap/install.sh https://mise.run && /usr/bin/sh %t/mise-bootstrap/install.sh'
 Restart=on-failure
 RestartSec=15min
-TimeoutStartSec=10min
+RuntimeMaxSec=70min
 
 [Install]
 WantedBy=default.target
